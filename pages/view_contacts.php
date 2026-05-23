@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contactos recibidos | Vitalia Fisio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+    <meta name="description" content="Panel administrativo de contactos recibidos en Vitalia Fisio">
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <?php
+        session_start();
+
+        if(!isset($_SESSION['user'])){
+            header("Location: Login.html");
+            exit();
+        }
+
+        require_once('../php/connection.php');
+
+        if(!$conn){
+            exit("Connection error");
+        }
+    ?>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand" href="dashboard.php"><img class="logo_vitalia" src="../img/vitalia_logo.png" alt="Vitalia Fisio"></a>
+
+                <button class="navbar-toggler" 
+                        type="button" 
+                        data-bs-toggle="collapse" 
+                        data-bs-target="#menu"
+                        aria-controls="menu" 
+                        aria-expanded="false" 
+                        aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="dashboard.php">Bienvenida</a></li>
+                        <li class="nav-item"><a class="nav-link" href="View_appointments.php">Ver citas</a></li>
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Contactos recibidos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="logout.php">Cerrar sesión</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <?php
+        $sql = "SELECT Id_contact, Name_of_patient, Email, Phone_number, 
+        Comments FROM Contact";
+
+        $result = $conn->query($sql);
+
+        if(!$result){
+            error_log($conn->error);
+            exit("An internal error occurred");
+        }
+    ?>
+    <div class="container py-4 flex-grow-1">
+        <div class="table-responsive">
+            <h2 class="mb-3">Contactos recibidos</h2>
+            <table class="table table-striped table-hover table-bordered align-middle text-center">
+                <thead>
+                    <tr>
+                        <th scope="col">Nombre del paciente</th>
+                        <th scope="col">Correo electrónico</th>
+                        <th scope="col">Número de teléfono</th>
+                        <th scope="col">Comentarios</th>
+                        <th scope="col">Editar</th>
+                        <th scope="col">Eliminar</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <?php if($result->num_rows > 0): ?>
+                        <?php while($row = $result->fetch_assoc()): ?>
+
+                            <tr>
+                                <td><?= htmlspecialchars($row['Name_of_patient'])?></td>
+                                <td><?= htmlspecialchars($row['Email'])?></td>
+                                <td><?= htmlspecialchars($row['Phone_number'])?></td>
+                                <td><?= htmlspecialchars($row['Comments'])?></td>
+                                <td>
+                                    <a class="btn btn-warning btn-sm"
+                                       href="edit_contacts.php?id=<?= (int)$row['Id_contact']?>">
+                                    Editar contacto
+                                    </a>
+                                </td>
+                                <td>
+                                    <form class="mb-0" method="POST" action="../php/delete_contacts.php"
+                                          onsubmit="return confirm('¿Deseas eliminar este contacto?')">
+
+                                        <input type="hidden" 
+                                           name="id_contact" 
+                                           value="<?= (int)$row['Id_contact'] ?>">
+
+                                        <button type="submit" class="btn btn-danger btn-sm">
+                                            Eliminar contacto
+                                    </button>
+
+                                    </form>
+                                </td>
+                            </tr>
+                        <?php endwhile; ?>
+
+                        <?php else: ?>
+
+                            <tr>
+                                <td colspan="6" class="text-center">No hay contactos registrados.</td>
+                            </tr>
+                        <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <?php
+        $conn->close();
+    ?>
+    <footer class="bg-success text-white pt-4">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-md-4">
+                    <h5>Vitalia Fisio</h5>
+                    <p>Especialistas en rehabilitación física y terapias naturales.</p>
+                </div>
+
+                <div class="col-md-4">
+                    <h5>Horarios</h5>
+                    <p>Lunes a Sábado: 9am-8pm</p>
+                    <p>Domingo: 9am-3pm</p>
+                </div>
+
+                <div class="col-md-4">
+                    <h5>Contacto</h5>
+                    <p>WhatsApp: 341 430 9182</p>
+                    <p>Ciudad Guzmán, Jalisco, México</p>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="text-center p-3 bg-dark">
+            © 2026 Vitalia Fisio
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
