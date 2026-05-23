@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda tu cita | Vitalia Fisio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+    <meta name="description" content="Agenda tu cita de fisioterapia en Vitalia Fisio. Atención personalizada en Ciudad Guzmán, Jalisco.">
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand" href="../index.html"><img class="logo_vitalia" src="../img/vitalia_logo.png" alt="Vitalia Fisio"></a>
+
+                <button class="navbar-toggler"
+                        type="button" 
+                        data-bs-toggle="collapse" 
+                        data-bs-target="#menu"
+                        aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="About_us.html">Quienes Somos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Services.html">Servicios</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Schedule_Appointment.html">Agenda tu cita</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Contact.html">Contacto</a></li>
+                    </ul>
+                </div>
+                <a href="Login.html" class="btn btn-outline-light ms-3 login_button">
+                    <img id="image_login" src="../img/login.png" alt="Iniciar sesión">
+                    Iniciar sesión
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container py-5">
+
+        <div class="mt-5">
+            <div class="card shadow p-4">
+                <h2 class="text-center mb-4">Agenda tu cita</h2>
+                <form id="schedule" action="../php/schedule_appointments.php" method="POST">
+                    
+                    <!--Patient's name-->
+                    <div class="mb-3">
+                        <label for="patients_name" class="form-label">Nombre del paciente</label>
+                        <input id="patients_name" type="text" name="patients_name" class="form-control" placeholder="Nombre completo" required>
+                    </div>
+
+                    <!--Patient's phone number-->
+                    <div class="mb-3">
+                        <label for="phone_number" class="form-label">Teléfono</label>
+                        <input id="phone_number" type="tel" pattern="[0-9]{10}" maxlength="10" name="phone_number" class="form-control" placeholder="Teléfono" required>
+                    </div>
+
+                    <!--Patient's appointment date-->
+                    <div class="mb-3">
+                        <label for="patients_appointment_date" class="form-label">Fecha:</label>
+                        <input id="patients_appointment_date" type="date" name="patients_appointment_date" class="form-control" required>
+                    </div>
+
+                    <!--Patient's appointment hour-->
+                    <div class="mb-3">
+                        <label for="patients_appointment_hour" class="form-label">Hora:</label>
+                        <input id="patients_appointment_hour" type="time" name="patients_appointment_hour" class="form-control" required>
+                    </div>
+
+
+                    <!--Button-->
+                    <button type="submit" class="btn btn-success w-100 schedule_appointment">
+                        Agendar cita
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="ratio ratio-4x3 mt-4">
+            <iframe class="rounded shadow" 
+            title="Calendario de citas"
+            src="https://calendar.google.com/calendar/embed?src=orlcibrrey12345%40gmail.com&ctz=America%2FMexico_City">
+            </iframe>
+        </div>
+    </div>
+
+    <footer class="bg-success text-white pt-4">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-md-4">
+                    <h5>Vitalia Fisio</h5>
+                    <p>Especialistas en rehabilitación física y terapias naturales.</p>
+                </div>
+
+                <div class="col-md-4">
+                    <h5>Horarios</h5>
+                    <p>Lunes a Sábado: 9am-8pm</p>
+                    <p>Domingo: 9am-3pm</p>
+                </div>
+
+                <div class="col-md-4">
+                    <h5>Contacto</h5>
+                    <p>WhatsApp: 341 430 9182</p>
+                    <p>Ciudad Guzmán, Jalisco, México</p>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="text-center p-3 bg-dark">
+            © 2026 Vitalia Fisio
+        </div>
+    </footer>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/scripts.js"></script>
+</body>
+</html>
