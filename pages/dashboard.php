@@ -24,7 +24,7 @@
 
                 <div class="collapse navbar-collapse" id="menu">
                     <ul class="navbar-nav ms-auto">
-                        <li class="nav-item"><a class="nav-link" href="dashboard.php">Bienvenida</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="dashboard.php">Bienvenida</a></li>
                         <li class="nav-item"><a class="nav-link" href="View_appointments.php">Ver citas</a></li>
                         <li class="nav-item"><a class="nav-link" href="view_contacts.php">Contactos recibidos</a></li>
                         <li class="nav-item"><a class="nav-link" href="logout.php">Cerrar sesión</a></li>
