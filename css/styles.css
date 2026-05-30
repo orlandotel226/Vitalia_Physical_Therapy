@@ -5,10 +5,28 @@
     box-sizing: border-box;
 }
 
+body{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main{
+    flex: 1;
+}
+
+.navbar-brand img{
+    max-width: 120px;
+    height: auto;
+}
+
 
 h1, h2, h3, h4, h5{
     font-weight: 600;
-    box-sizing: border-box;
+}
+
+#calendar{
+    width: 100%;
 }
 
 .logo_vitalia{
@@ -27,23 +45,8 @@ h1, h2, h3, h4, h5{
     padding: 20px;
 }
 
-@media (max-width: 768px){
-    .carousel-item img{
-        height: 250px;
-    }
-}
-
 #image_login{
     width: 20px;
-}
-
-.login_button{
-    margin-left: 20px;
-}
-
-.physical_therapist{
-    width: 300px;
-    height: 300px;
 }
 
 .paragraph{
@@ -71,26 +74,20 @@ h1, h2, h3, h4, h5{
     gap: 30px;
 }
 
-.relaxing_person{
-    width: 300px;
-    height: 300px;
-}
-
-.stimulated_person{
-    width: 300px;
-    height: 300px;
-}
-
+.physical_therapist,
+.relaxing_person,
+.stimulated_person,
 .athlete{
     width: 300px;
     height: 300px;
+    object-fit: cover;
 }
+
 
 @media (max-width: 768px){
 
-    .service-section{
-        flex-direction: column;
-        align-items: center;
+    .carousel-item img{
+        height: 400px;
     }
 
     .service-image{
@@ -98,14 +95,15 @@ h1, h2, h3, h4, h5{
         max-width: 300px;
         height: auto;
     }
-}
-
-@media (max-width: 768px){
 
     .service-section,
     .treatment-section,
     .sprain_rehabilitation{
         flex-direction: column;
         align-items: center;
+    }
+
+    #calendar{
+        min-height: 500px;
     }
 }
