@@ -10,6 +10,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
     <meta name="description" content="Agenda tu cita de fisioterapia en Vitalia Fisio. Atención personalizada en Ciudad Guzmán, Jalisco.">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/bootstrap5@6.1.15/index.global.min.js"></script>
 </head>
 <body>
     <header>
@@ -21,6 +25,8 @@
                         type="button" 
                         data-bs-toggle="collapse" 
                         data-bs-target="#menu"
+                        aria-controls="menu"
+                        aria-expanded="false"
                         aria-label="Abrir menú">
                     <span class="navbar-toggler-icon"></span>
                 </button>
@@ -28,9 +34,9 @@
                 <div class="collapse navbar-collapse" id="menu">
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
-                        <li class="nav-item"><a class="nav-link" href="About_us.html">Quienes Somos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="About_us.html">Quiénes Somos</a></li>
                         <li class="nav-item"><a class="nav-link" href="Services.html">Servicios</a></li>
-                        <li class="nav-item"><a class="nav-link" href="Schedule_Appointment.html">Agenda tu cita</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="Schedule_Appointment.html">Agenda tu cita</a></li>
                         <li class="nav-item"><a class="nav-link" href="Contact.html">Contacto</a></li>
                     </ul>
                 </div>
@@ -82,11 +88,8 @@
             </div>
         </div>
 
-        <div class="ratio ratio-4x3 mt-4">
-            <iframe class="rounded shadow" 
-            title="Calendario de citas"
-            src="https://calendar.google.com/calendar/embed?src=orlcibrrey12345%40gmail.com&ctz=America%2FMexico_City">
-            </iframe>
+        <div class="card shadow p-5 mt-5">
+            <div id="calendar"></div>
         </div>
     </div>
 
@@ -118,8 +121,7 @@
             © 2026 Vitalia Fisio
         </div>
     </footer>
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../js/scripts.js"></script>
+    <script src="../js/calendar.js"></script>
 </body>
 </html>
