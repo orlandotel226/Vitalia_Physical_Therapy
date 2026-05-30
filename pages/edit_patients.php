@@ -10,6 +10,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
     <meta name="description" content="Agenda tu cita de fisioterapia en Vitalia Fisio. Atención personalizada en Ciudad Guzmán, Jalisco.">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/bootstrap5@6.1.15/index.global.min.js"></script>
 </head>
 <body>
     <?php
@@ -41,10 +45,10 @@
 
                 <div class="collapse navbar-collapse" id="menu">
                     <ul class="navbar-nav ms-auto">
-                        <li class="nav-item"><a class="nav-link" href="../pages/dashboard.php">Bienvenida</a></li>
-                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Ver citas</a></li>
-                        <li class="nav-item"><a class="nav-link" href="../pages/view_contacts.php">Contactos mandados</a></li>
-                        <li class="nav-item"><a class="nav-link" href="../pages/logout.php">Cerrar sesión</a></li>
+                        <a class="nav-link" href="../pages/dashboard.php">Bienvenida</a>
+                        <a class="nav-link active" aria-current="page" href="#">Ver citas</a>
+                        <a class="nav-link" href="../pages/view_contacts.php">Contactos recibidos</a>
+                        <a class="nav-link" href="../pages/logout.php">Cerrar sesión</a>
                     </ul>
                 </div>
             </div>
@@ -83,7 +87,7 @@
                     
                     <div class="mb-3">
                         <label for="patients_id" class="form-label">ID del paciente</label>
-                        <input id="patients_id" type="text" name="patients_id" class="form-control" placeholder="ID del paciente" value="<?= $id_patient ?>" required>
+                        <input id="patients_id" type="hidden" value="<?= $id_patient ?>">
                     </div>
 
                     <div class="mb-3">
@@ -116,19 +120,15 @@
                     </button>
                 </form>
             </div>
+            <div class="card shadow p-5 mt-5">
+                <div id="calendar"></div>
+            </div>
         </div>
 
         <?php
         $stmt->close();
         $conn->close();
         ?>
-
-        <div class="ratio ratio-4x3 mt-4">
-            <iframe class="rounded shadow" 
-            title="Calendario de citas"
-            src="https://calendar.google.com/calendar/embed?src=orlcibrrey12345%40gmail.com&ctz=America%2FMexico_City">
-            </iframe>
-        </div>
     </div>
 
     <footer class="bg-success text-white pt-4">
@@ -159,8 +159,7 @@
             © 2026 Vitalia Fisio
         </div>
     </footer>
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../js/scripts.js"></script>
+    <script src="../js/calendar.js"></script>
 </body>
 </html>
