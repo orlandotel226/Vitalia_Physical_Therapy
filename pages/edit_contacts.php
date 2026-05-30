@@ -42,8 +42,8 @@
                 <div class="collapse navbar-collapse" id="menu">
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item"><a class="nav-link" href="../pages/dashboard.php">Bienvenida</a></li>
-                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Ver citas</a></li>
-                        <li class="nav-item"><a class="nav-link" href="../pages/view_contacts.php">Contactos mandados</a></li>
+                        <li class="nav-item"><a class="nav-link" aria-current="page" href="../pages/view_appointments.php">Ver citas</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="../pages/view_contacts.php">Contactos recibidos</a></li>
                         <li class="nav-item"><a class="nav-link" href="../pages/logout.php">Cerrar sesión</a></li>
                     </ul>
                 </div>
@@ -74,7 +74,7 @@
     <div class="container py-5">
         <div class="mt-5">
             <div class="card shadow p-4">
-                <h2 class="text-center mb-4">Editar cita</h2>
+                <h2 class="text-center mb-4">Editar contacto</h2>
                 <form id="schedule" action="../php/update_contacts.php" method="POST">
                     <?php if($result->num_rows > 0): ?>
 
@@ -123,13 +123,6 @@
         $stmt->close();
         $conn->close();
         ?>
-
-        <div class="ratio ratio-4x3 mt-4">
-            <iframe class="rounded shadow" 
-            title="Calendario de citas"
-            src="https://calendar.google.com/calendar/embed?src=orlcibrrey12345%40gmail.com&ctz=America%2FMexico_City">
-            </iframe>
-        </div>
     </div>
 
     <footer class="bg-success text-white pt-4">
