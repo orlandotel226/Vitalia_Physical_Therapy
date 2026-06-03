@@ -13,6 +13,20 @@
             exit("Connection error");
     }
 
+    if($_SERVER['REQUEST_METHOD'] !== 'POST'){
+        exit("Access denied");
+}
+
+    if(
+        !isset($_POST['patients_id']) ||
+        !isset($_POST['patients_name']) ||
+        !isset($_POST['phone_number']) ||
+        !isset($_POST['patients_appointment_date']) ||
+        !isset($_POST['patients_appointment_hour'])
+      ){
+            exit("Incomplete data");
+        }
+
     $id_patient = (int) $_POST['patients_id'];
     $patients_name = trim($_POST['patients_name']);
     $phone_number = trim($_POST['phone_number']);
@@ -20,16 +34,44 @@
     $patients_appointment_time = trim($_POST['patients_appointment_hour']);
 
 
+    $sql_check = "SELECT Id_patient
+                  FROM Schedule_patients
+                  WHERE Patient_appointment_date = ?
+                  AND Patient_appointment_time = ?
+                  AND Id_patient <> ?";
+
+    $stmt_check = $conn->prepare($sql_check);
+
+    $stmt_check->bind_param("ssi", $patients_appointment_date, $patients_appointment_time, $id_patient);
+
+    $stmt_check->execute();
+
+    $result_check = $stmt_check->get_result();
+
+    if($result_check->num_rows > 0){
+
+        $stmt_check->close();
+        $conn->close();
+
+          echo "<script>
+                  alert('Ya existe una cita en esta fecha y hora');
+                  window.history.back();
+                </script>";
+          exit();
+    }
+
+    $stmt_check->close();
+
+
     $sql = "UPDATE Schedule_patients SET Name_of_patient=?, Phone_number=?, Patient_appointment_date=?, Patient_appointment_time=?
     WHERE Id_patient=?";
-    
+
     $stmt = $conn->prepare($sql);
 
     if(!$stmt){
         error_log($conn->error);
         exit("An internal error occured");
     }
-
 
     $stmt->bind_param("ssssi", $patients_name, $phone_number, $patients_appointment_date, $patients_appointment_time, $id_patient);
 
