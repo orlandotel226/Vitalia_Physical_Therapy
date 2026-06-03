@@ -83,12 +83,11 @@
                     <?php if($result->num_rows > 0): ?>
 
                         <?php while($row = $result->fetch_assoc()): ?>
-                    <!--Patient's name-->
                     
                     <div class="mb-3">
-                        <label for="patients_id" class="form-label">ID del paciente</label>
-                        <input id="patients_id" type="hidden" value="<?= $id_patient ?>">
+                        <input type="hidden" name="patients_id" value="<?= $id_patient ?>">
                     </div>
+
 
                     <div class="mb-3">
                         <label for="patients_name" class="form-label">Nombre del paciente</label>
