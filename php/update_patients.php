@@ -34,30 +34,46 @@
     $patients_appointment_time = trim($_POST['patients_appointment_hour']);
 
 
-    $sql_check = "SELECT Id_patient
+    $sql_check = "SELECT Patient_appointment_date, Patient_appointment_time
                   FROM Schedule_patients
                   WHERE Patient_appointment_date = ?
-                  AND Patient_appointment_time = ?
                   AND Id_patient <> ?";
 
     $stmt_check = $conn->prepare($sql_check);
 
-    $stmt_check->bind_param("ssi", $patients_appointment_date, $patients_appointment_time, $id_patient);
+    if(!$stmt_check){
+        error_log($conn->error);
+        exit("An internal error occurred");
+    }
+
+    $stmt_check->bind_param("si", $patients_appointment_date, $id_patient);
 
     $stmt_check->execute();
 
     $result_check = $stmt_check->get_result();
 
-    if($result_check->num_rows > 0){
+    $new_appointment = strtotime($patients_appointment_date . " " . $patients_appointment_time);
 
-        $stmt_check->close();
-        $conn->close();
+    while($row = $result_check->fetch_assoc()){
+        
+        $existing_appointment = strtotime(
+          $row['Patient_appointment_date'] . " " . 
+          $row['Patient_appointment_time']
+        );
 
-          echo "<script>
-                  alert('Ya existe una cita en esta fecha y hora');
+        $difference = abs($new_appointment - $existing_appointment);
+
+        if($difference < 3600){
+
+            $stmt_check->close();
+            $conn->close();
+
+            echo "<script>
+                  alert('Rango de hora reservado o ya existe cita en esta fecha y hora. Escoge otra hora');
                   window.history.back();
-                </script>";
-          exit();
+                  </script>";
+            exit();
+        }
     }
 
     $stmt_check->close();
