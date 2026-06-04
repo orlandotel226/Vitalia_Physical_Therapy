@@ -31,28 +31,47 @@
     $mysql_date = date("Y-m-d", strtotime(str_replace('/', '-', $pa_date_html)));
     $mysql_hour = date("H:i:s", strtotime($pa_hour));
 
-    $sql_check = "SELECT Id_patient
-                  FROM Schedule_patients
-                  WHERE Patient_appointment_date = ?
-                  AND Patient_appointment_time = ?";
+    $sql_check_2 = "SELECT Patient_appointment_date, Patient_appointment_time FROM Schedule_patients
+                    WHERE Patient_appointment_date = ?";
 
-    $stmt_check = $conn->prepare($sql_check);
+    $stmt_check_2 = $conn->prepare($sql_check_2);
+    
+    if(!$stmt_check_2){
+        error_log($conn->error);
+        exit("An internal error occurred");
+    }
+    
+    $stmt_check_2->bind_param("s", $mysql_date);
 
-    $stmt_check->bind_param("ss", $mysql_date, $mysql_hour);
+    $stmt_check_2->execute();
 
-    $stmt_check->execute();
+    $result_check_2 = $stmt_check_2->get_result();
 
-    $result_check = $stmt_check->get_result();
+    $new_appointment = strtotime($mysql_date . " " . $mysql_hour);
 
-    if($result_check->num_rows > 0){
-          echo "<script>
-                  alert('Ya existe una cita en esta fecha y hora');
+    while($row = $result_check_2->fetch_assoc()){
+        
+        $existing_appointment = strtotime(
+          $row['Patient_appointment_date'] . " " . 
+          $row['Patient_appointment_time']
+        );
+
+        $difference = abs($new_appointment - $existing_appointment);
+
+        if($difference < 3600){
+
+            $stmt_check_2->close();
+            $conn->close();
+
+            echo "<script>
+                  alert('Rango de hora reservado o ya existe cita en esta fecha y hora. Escoge otra hora');
                   window.history.back();
-                </script>";
-          exit();
+                  </script>";
+            exit();
+        }
     }
 
-    $stmt_check->close();
+    $stmt_check_2->close();
 
     $sql = "INSERT INTO Schedule_patients(Name_of_patient, Phone_number,
      Patient_appointment_date, Patient_appointment_time) VALUES(?, ?, ?, ?)";
